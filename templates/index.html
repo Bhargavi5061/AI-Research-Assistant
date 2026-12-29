@@ -1,1 +1,94 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Research Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        h1 { color: #263b80; }
+        textarea, input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #263b80;
+            color: white;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .result {
+            background: #eef2ff;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>AI Research Assistant</h1>
+    <p>Upload a PDF or enter research text to analyze.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Upload PDF</label>
+        <input type="file" name="research_pdf" accept=".pdf">
+
+        <label>Or enter research text</label>
+        <textarea name="research_text" rows="6"
+            placeholder="Paste your research text here..."></textarea>
+
+        <label>Ask a question</label>
+        <input type="text" name="question"
+            placeholder="Enter your question">
+
+        <button type="submit">Analyze Document</button>
+    </form>
+
+    {% if error %}
+    <div class="result">{{ error }}</div>
+    {% endif %}
+
+    {% if summary %}
+    <div class="result">
+        <h2>Summary</h2>
+        <p>{{ summary }}</p>
+    </div>
+    {% endif %}
+
+    {% if keywords %}
+    <div class="result">
+        <h2>Keywords</h2>
+        <p>{{ keywords | join(', ') }}</p>
+    </div>
+    {% endif %}
+
+    {% if answer %}
+    <div class="result">
+        <h2>Answer</h2>
+        <p>{{ answer }}</p>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
+
+
+
